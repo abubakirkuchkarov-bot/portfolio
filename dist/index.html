@@ -10,7 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+  <script>document.documentElement.classList.add('js');
+/* lite = narrow touch screens (phones): no loader, no WebGL, no backdrop blur. Content is identical. */
+window.__lite=matchMedia('(max-width: 900px)').matches&&matchMedia('(hover: none)').matches;if(window.__lite)document.documentElement.classList.add('lite');
+if(!window.__lite&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
   <style>
     :root{
       --ink:#0e1311;--ink-2:#161d19;--ink-3:#232c27;--paper:#f2efe8;--bone:#faf8f3;--sand:#e8e3d8;
@@ -825,18 +828,37 @@
     /* ===== V9 — premium polish layer (additive; every motion piece is off under prefers-reduced-motion) ===== */
     ::selection{background:var(--lime);color:var(--ink)}
     html{-webkit-tap-highlight-color:transparent}
-    .h2,.facets h2{text-wrap:balance}
-    p,.section-side{text-wrap:pretty}
+    html:not(.lite) .h2,html:not(.lite) .facets h2{text-wrap:balance}
+    html:not(.lite) p,html:not(.lite) .section-side{text-wrap:pretty}
     .v9-motion .kicker::before{transform:scaleX(0);transition:transform .9s var(--ease) .1s}
     .v9-motion .kicker.is-drawn::before{transform:none}
     .spot{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,248,226,.20),rgba(205,235,106,.07) 38%,transparent 68%);mix-blend-mode:soft-light}
     .spot.on{opacity:1}
     .skill-card .spot{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(205,235,106,.16),rgba(185,153,106,.06) 40%,transparent 70%);mix-blend-mode:screen}
+    /* wide screens: a wider, denser column and tighter vertical rhythm (was 1560px max + 150px section padding, i.e. ~270px empty margins at 1920) */
+    @media (min-width:1200px){
+      :root{--max:clamp(1560px,92vw,1860px);--pad:clamp(40px,4.4vw,88px)}
+      .section{padding:clamp(88px,6.6vw,128px) 0}
+      .section-head{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px 48px;margin-bottom:clamp(36px,3.8vw,60px)}
+      .section-side{font-size:clamp(14.5px,.92vw,17.5px);line-height:1.75}
+      .h2{max-width:min(1180px,100%)}
+    }
+    /* the project tower was a small object inside a very wide dark card: grow it on big screens */
+    @media (min-width:1400px){
+      .tower3d{width:min(520px,27vw);height:min(347px,18vw)}
+    }
+    /* phones (html.lite): replace GPU-heavy blur with opaque fills, same look at a fraction of the paint cost */
+    .lite .top.is-solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(242,239,232,.97)}
+    .lite .hero-badge{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,19,17,.82)}
+    .lite .face-chips li{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.22)}
+    .lite .modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,10,9,.84)}
+    .lite .phone::before{filter:none;opacity:.7}
     @media (prefers-reduced-motion: reduce){.spot{display:none}}
   </style>
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><svg class="loader-mark" viewBox="0 0 64 64"><path d="M11 49 L23 15 L35 49"/><path d="M41 15 V49"/><path d="M41 37 L54 15"/><path d="M46.2 28.2 L54.5 49"/><path class="beam" d="M15.2 37 H41"/></svg><div class="loader-count"><span id="loaderNum">0</span><small>%</small></div><div class="loader-bar"><i id="loaderBar"></i></div><div class="loader-name">ABU-BAKIR KUCHKAROV · TASHKENT</div></div></div>
+  <script>if(window.__lite){var _l=document.getElementById('loader');if(_l)_l.remove()}</script>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip" href="#main">Перейти к содержимому</a>
   <header class="top" id="top">
@@ -1587,6 +1609,8 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
       const root=document.documentElement;
       if(!window.gsap||!window.ScrollTrigger){root.classList.remove('motion');return}
       gsap.registerPlugin(ScrollTrigger);
+      /* phones: the URL bar collapsing fires resize; do not re-measure every trigger each time */
+      ScrollTrigger.config({ignoreMobileResize:true});
       const mm=gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)',()=>{
         gsap.set('[data-hero],[data-hero-line]',{visibility:'visible'});
@@ -1822,7 +1846,7 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
       const host=document.createElement('div');host.className='contact-particles';host.setAttribute('aria-hidden','true');contact.prepend(host);
       const getThree=()=>new Promise((res,rej)=>{if(window.THREE)return res(window.THREE);let s=document.querySelector('script[src="assets/three.min.js"]');if(!s){s=document.createElement('script');s.src='assets/three.min.js';document.head.append(s)}s.addEventListener('load',()=>res(window.THREE),{once:true});s.addEventListener('error',rej,{once:true});setTimeout(()=>window.THREE?res(window.THREE):null,3000)});
       let started=false;
-      new IntersectionObserver((en,obs)=>{if(en[0].isIntersecting&&!started){started=true;obs.disconnect();getThree().then(T=>{try{particles(T)}catch(e){}}).catch(()=>{})}},{rootMargin:'400px 0px'}).observe(contact);
+      if(!window.__lite)new IntersectionObserver((en,obs)=>{if(en[0].isIntersecting&&!started){started=true;obs.disconnect();getThree().then(T=>{try{particles(T)}catch(e){}}).catch(()=>{})}},{rootMargin:'400px 0px'}).observe(contact);
 
       function particles(THREE){
         const c=document.createElement('canvas');try{if(!(c.getContext('webgl2')||c.getContext('webgl')))return}catch{return}
@@ -1884,7 +1908,7 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function canWebGL(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch{return false}}
     function loadThree(){return new Promise((resolve,reject)=>{if(window.THREE)return resolve(window.THREE);const s=document.createElement('script');s.src='assets/three.min.js';s.async=true;s.onload=()=>window.THREE?resolve(window.THREE):reject();s.onerror=reject;document.head.append(s)})}
-    if(host&&canWebGL()){
+    if(host&&!window.__lite&&canWebGL()){
       const go=()=>loadThree().then(THREE=>{try{start(THREE)}catch(e){host.classList.add('no-webgl')}}).catch(()=>host.classList.add('no-webgl'));
       if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go();
     }else if(host)host.classList.add('no-webgl');

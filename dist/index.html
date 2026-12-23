@@ -195,10 +195,16 @@ if(!window.__lite&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
     /* tones */
     .p-verium .cover{--tone:34,52,38}.p-retail .cover{--tone:226,104,52}.p-nargizka .cover{--tone:176,104,104}
     .p-crm .cover{--tone:38,72,200}.p-barber .cover{--tone:150,84,34}.p-bank .cover{--tone:10,96,104}
+    .p-nadisosman .cover{--tone:150,118,92}.p-buildcontrol .cover{--tone:40,58,74}.p-planner .cover{--tone:40,92,110}
     .p-medicine .cover{--tone:22,128,128}.p-aura .cover{--tone:88,66,226}.p-print .cover{--tone:196,72,44}.p-estimate .cover{--tone:92,118,48}
     .p-retail .cover{background:radial-gradient(120% 90% at 0% 100%,#d9482a 0%,transparent 55%),radial-gradient(90% 80% at 100% 0%,#f6c453 0%,transparent 60%),linear-gradient(135deg,#f08a3c,#e0592d)}
     .p-retail .cover::before{background:linear-gradient(180deg,rgba(60,20,8,.25),transparent 30%),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 48px)}
     .p-nargizka .cover-photo{object-position:center 40%;filter:saturate(1.1)}
+    .p-nadisosman .cover-photo{object-position:62% 30%}
+    .p-buildcontrol .cover{background:radial-gradient(90% 80% at 90% 0%,#c9a46a 0%,transparent 55%),radial-gradient(120% 100% at 0% 100%,#0d1620 0%,transparent 60%),linear-gradient(140deg,#3a4d5e,#1d2a36 60%,#0f171f)}
+    .p-planner .cover{background:radial-gradient(90% 80% at 0% 0%,#9fd6e0 0%,transparent 55%),linear-gradient(140deg,#2d6f80,#16404c 60%,#0b2229),repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 32px)}
+    .plan-mini{position:relative;height:92px;border-radius:10px;border:1.5px solid currentColor;margin-bottom:8px;background:repeating-linear-gradient(0deg,rgba(20,24,21,.06) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(20,24,21,.06) 0 1px,transparent 1px 12px)}
+    .plan-mini i{position:absolute;border-radius:4px;background:#2d6f80;opacity:.85}.plan-mini i:nth-child(1){left:10%;top:14%;width:34%;height:22%}.plan-mini i:nth-child(2){right:10%;bottom:14%;width:22%;height:40%;background:#c9a46a}.plan-mini i:nth-child(3){left:12%;bottom:12%;width:16%;height:16%;border-radius:50%;background:#141815;opacity:.5}
     .p-barber .cover-photo{object-position:center 30%}
     .p-crm .cover-photo{object-position:center 70%}
 
@@ -606,6 +612,8 @@ if(!window.__lite&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
     .plate.is-active .edge-x,.plate.is-active .edge-y{background:var(--lime)}
     .plate.dim{filter:brightness(.55) saturate(.6)}
     .p-grad-retail{background-image:radial-gradient(120% 90% at 0% 100%,#d9482a,transparent 55%),linear-gradient(135deg,#f6c453,#e0592d)!important}
+    .p-grad-buildcontrol{background-image:radial-gradient(90% 80% at 90% 0%,#c9a46a,transparent 55%),linear-gradient(140deg,#3a4d5e,#0f171f)!important}
+    .p-grad-planner{background-image:radial-gradient(90% 80% at 0% 0%,#9fd6e0,transparent 55%),linear-gradient(140deg,#2d6f80,#0b2229)!important}
     .p-grad-rulexx{background-image:radial-gradient(90% 80% at 85% 10%,#ffcf6b,transparent 55%),linear-gradient(140deg,#e2861f,#9b4307 60%,#4a1e03)!important}
     .tower-ground{position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%) translateZ(-30px);border-radius:50%;background:radial-gradient(closest-side,rgba(205,235,106,.18),transparent);pointer-events:none}
 
@@ -1299,6 +1307,44 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
           <div class="project-body"><div class="project-meta"><span>Стройка и аналитика</span><span class="status">Проектируется</span></div><h3>AI Estimator</h3><p>Концепция AI-сметчика, работающего с обмерами, проектной документацией и структурой детальной сметы.</p><div class="project-bottom"><div class="project-tags"><span>AI Workflow</span><span>Excel</span><span>Construction</span></div><button type="button" class="detail-button" data-open="estimate" aria-label="Подробнее об AI Estimator">↗</button></div></div>
         </article>
 
+        <article class="project p-nadisosman span-7" data-category="web business" data-project="nadisosman">
+          <div class="cover"><img class="cover-photo" src="assets/covers/nadisosman.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="cover-index">12 / E-COMMERCE · LIVE</span>
+            <div class="ui" aria-hidden="true"><div class="ui-head"><span>NEW ORDER · TELEGRAM</span><span class="ui-pill live">LIVE</span></div>
+              <div class="ui-row"><span><b>Abaya · Ivory / M</b></span><span class="ui-muted">800 000</span></div>
+              <div class="ui-row"><span>Made to order</span><span><b>✂ 1 pc</b></span></div>
+              <div class="ui-row"><span>Stock · in / out</span><span class="ui-muted">+2 / −1</span></div>
+              <div class="ui-btn">Pay via Telegram</div>
+            </div>
+            <span class="cover-title">NADISOSMAN</span><span class="cover-more" aria-hidden="true">Подробнее ↗</span></div>
+          <div class="project-body"><div class="project-meta"><span>E-commerce · modest-мода</span><span class="status">Запущен</span></div><h3>NADISOSMAN</h3><p>Интернет-магазин женской modest-одежды: каталог на трёх языках, заказы в Telegram, админка со складом и пошивом под заказ. Сделан для клиента.</p><div class="project-bottom"><div class="project-tags"><span>Next.js</span><span>PostgreSQL</span><span>Telegram</span></div><button type="button" class="detail-button" data-open="nadisosman" aria-label="Подробнее о NADISOSMAN">↗</button></div></div>
+        </article>
+
+        <article class="project p-buildcontrol span-5" data-category="system business" data-project="buildcontrol">
+          <div class="cover">
+            <span class="cover-index">13 / CONSTRUCTION SAAS</span>
+            <div class="ui" aria-hidden="true"><div class="ui-head"><span>BUILDCONTROL</span><span class="ui-pill">SaaS</span></div>
+              <div class="ui-row"><span><b>Site · Chilanzar</b></span><span>62%</span></div><div class="ui-bar"><i style="width:62%"></i></div>
+              <div class="ui-row"><span>Budget / fact</span><span class="ui-muted">UZS</span></div>
+              <div class="ui-row"><span>Estimate · stage 3</span><span class="ui-muted">✓</span></div>
+            </div>
+            <span class="cover-title">BuildControl</span><span class="cover-more" aria-hidden="true">Подробнее ↗</span></div>
+          <div class="project-body"><div class="project-meta"><span>Строительство · SaaS</span><span class="status">В разработке</span></div><h3>BuildControl</h3><p>Платформа для строительных и ремонтных компаний: объекты, сметы, деньги по каждому проекту, сайт компании и Telegram.</p><div class="project-bottom"><div class="project-tags"><span>SaaS</span><span>Multi-tenant</span><span>RU / UZ / EN</span></div><button type="button" class="detail-button" data-open="buildcontrol" aria-label="Подробнее о BuildControl">↗</button></div></div>
+        </article>
+
+
+        <article class="project p-planner span-6" data-category="web" data-project="planner">
+          <div class="cover">
+            <span class="cover-index">14 / 3D · INTERIOR</span>
+            <div class="ui" aria-hidden="true"><div class="ui-head"><span>PLAN 2D · 3D</span><span class="ui-pill">SYNC</span></div>
+              <div class="plan-mini"><i></i><i></i><i></i></div>
+              <div class="ui-row"><span><b>Room · 4.2 × 3.6 m</b></span><span class="ui-muted">15.1 m²</span></div>
+              <div class="ui-row"><span>Sofa · rotate 90°</span><span class="ui-muted">fits ✓</span></div>
+            </div>
+            <span class="cover-title">3D Interior Planner</span><span class="cover-more" aria-hidden="true">Подробнее ↗</span></div>
+          <div class="project-body"><div class="project-meta"><span>3D · ремонт квартир</span><span class="status">В разработке</span></div><h3>3D Interior Planner</h3><p>Браузерный планировщик квартиры для ремонта: план 2D и 3D-сцена меняются вместе, мебель нельзя поставить сквозь стену.</p><div class="project-bottom"><div class="project-tags"><span>Three.js</span><span>React</span><span>TypeScript</span></div><button type="button" class="detail-button" data-open="planner" aria-label="Подробнее о 3D Interior Planner">↗</button></div></div>
+        </article>
+
       </div>
       <p class="work-note">Фотографии и интерфейсы на обложках — иллюстрации тематик (Unsplash и материалы из репозитория KROMKA), а не скриншоты готовых продуктов и не доказательство завершённых объектов или внедрений. Статус каждого проекта указан отдельно.</p>
     </div></section>
@@ -1344,7 +1390,7 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
   <script src="locale-uz.js"></script>
   <script>
     const projects={
-      verium:{cover:'house.jpg',category:'Основатель / строительство и технологии',title:'VERIUM / VERIUM OS',summary:'VERIUM — моё строительное направление в Ташкенте: ремонт квартир и частных домов, строительные проекты и организация работ. Параллельно развиваю концепцию цифровой платформы для управления компанией.',bullets:['Работа с клиентами, задачами ремонта квартир и домов, подрядчиками и поставщиками.','Публичный сайт VERIUM на Next.js с формой заявок (исходный код в закрытом репозитории).','Проектирование VERIUM OS: панель руководителя, карта компании, сметы, финансы и AI-процессы.'],note:'VERIUM OS развивается поэтапно. Не все запланированные функции являются готовым коммерческим продуктом. Изображение дома иллюстративное.',url:null},
+      verium:{cover:'house.jpg',category:'Основатель / строительство и технологии',title:'VERIUM / VERIUM OS',summary:'VERIUM — моё строительное направление в Ташкенте: ремонт квартир и частных домов, строительные проекты и организация работ. Параллельно развиваю концепцию цифровой платформы для управления компанией.',bullets:['Работа с клиентами, задачами ремонта квартир и домов, подрядчиками и поставщиками.','Публичный сайт VERIUM на Next.js с формой заявок (исходный код в закрытом репозитории).','Проектирование VERIUM OS: панель руководителя, карта компании, сметы, финансы и AI-процессы.','AI Virtual Office внутри VERIUM: AI-сотрудники для управления, продаж ремонта, маркетинга, видео и YouTube получают задачи на русском или узбекском.'],note:'VERIUM OS развивается поэтапно. Не все запланированные функции являются готовым коммерческим продуктом. Изображение дома иллюстративное.',url:null},
       rulexx:{cover:null,tone:'rulexx',category:'Продажи / региональное направление',title:'Rulexx',summary:'Как региональный менеджер Rulexx я отвечаю за продажи и развитие бренда моторных масел в Узбекистане.',bullets:['Работа с клиентами и партнёрами в сфере моторных масел.','Развитие продаж бренда Rulexx в регионе.','Опыт продаж и операционного управления, который применяю и в цифровых проектах для бизнеса.'],note:'Роль описана со слов владельца; показатели продаж и партнёры не указываются. Rulexx — торговая марка её правообладателя, обложка — иллюстрация.',url:null},
       retail:{cover:null,category:'Retail / в разработке',title:'RETAIL OS',summary:'Система управления продуктовым минимаркетом, которую я разрабатываю с ориентацией на рынок Узбекистана.',bullets:['Первый этап — рабочая система для одного и многоточечных магазинов.','Фокус на ежедневных операциях минимаркета и понятном интерфейсе для персонала.','Разработка ведётся поэтапно по согласованному плану задач.'],note:'Проект в активной разработке и пока не запущен. Анимация на обложке — иллюстрация интерфейса, а не скриншот готового продукта.',url:null},
       nargizka:{cover:'fabric.jpg',category:'E-commerce / клиентский проект',title:'Nargizka Shop',summary:'Интернет-магазин женских платьев с панелью администратора, который я готовлю к запуску для клиента.',bullets:['Витрина и каталог платьев для покупательниц.','Панель администратора для управления магазином.','Хостинг на Vercel, база данных Turso; платформу можно адаптировать для других магазинов одежды.'],note:'Магазин готовится к запуску; показатели продаж не заявляются. Фото на обложке — иллюстративная текстура ткани.',url:'https://github.com/abubakirkuchkarov-bot/Nargizka-shop'},
@@ -1354,7 +1400,10 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
       medicine:{cover:'clinic.jpg',category:'Healthcare / концепт',title:'MedFuture',summary:'Футуристичный сайт-концепт медицинского центра.',bullets:['Многоязычный интерфейс на русском и узбекском.','Переключение отображаемых валют и цен.','Адаптивный дизайн, анимация и самостоятельная single-file архитектура.'],note:'Тексты об AI-диагностике на концептуальном сайте — демонстрационный контент, а не подтверждение работающего медицинского AI.',url:'https://github.com/abubakirkuchkarov-bot/medicine'},
       aura:{cover:'aura.jpg',category:'EdTech / AI-концепт',title:'AURA AI',summary:'Визуальная концепция сервиса обучения и подбора AI-репетиторов.',bullets:['Лендинг с оригинальной дизайн-системой и адаптивной версткой.','Анимации и скролл-сценарии с GSAP.','Позиционирование AI-обучения через продуктовый интерфейс.'],note:'Проект подтверждён исходным HTML в репозитории; функциональная AI-платформа отдельно не верифицирована.',url:'https://github.com/abubakirkuchkarov-bot/aura'},
       print:{cover:'printing.jpg',category:'Предпринимательство / B2B',title:'Fast Print',summary:'Собственное направление типографской печати и продаж корпоративным заказчикам, включая образовательные организации.',bullets:['Печать учебников, тетрадей и образовательных материалов.','Работа с предложениями, форматами, тиражами и клиентскими запросами.','Развитие цифрового сценария оформления заказа через Telegram.'],note:'Работа бизнеса описана со слов владельца. Точные показатели продаж и рост выручки пока не указаны.',url:null},
-      estimate:{cover:'living.jpg',category:'Construction Tech / продуктовая концепция',title:'AI Estimator',summary:'Проектируемая система для подготовки детальных строительных смет на базе проверенных обмеров и рабочей документации.',bullets:['Начальная точка — реальные обмеры объекта специалистом.','Расчёт по помещениям и типам работ с контролем единиц измерения и дублирования.','Архитектура связки детальной таблицы, этапов строительства и итоговой сметы.'],note:'На текущем этапе это разработка концепции и требований; точность автоматического расчёта не заявляется как подтверждённая.',url:null}
+      estimate:{cover:'living.jpg',category:'Construction Tech / продуктовая концепция',title:'AI Estimator',summary:'Проектируемая система для подготовки детальных строительных смет на базе проверенных обмеров и рабочей документации.',bullets:['Начальная точка — реальные обмеры объекта специалистом.','Расчёт по помещениям и типам работ с контролем единиц измерения и дублирования.','Архитектура связки детальной таблицы, этапов строительства и итоговой сметы.'],note:'На текущем этапе это разработка концепции и требований; точность автоматического расчёта не заявляется как подтверждённая.',url:null},
+      nadisosman:{cover:"nadisosman.jpg",category:"E-commerce / клиентский проект",title:"NADISOSMAN",url:"https://github.com/abubakirkuchkarov-bot/Nadis-Usman",summary:"Интернет-магазин женской modest-одежды, который я сделал и запустил для клиента: от витрины до управления складом.",bullets:["Витрина на русском, узбекском и английском: каталог, фильтры, избранное, корзина и оформление заказа.","Новый заказ сразу приходит в Telegram, оплату подтверждает менеджер.","Админка: товары и фото, склад с приходом и расходом, пошив под заказ, клиенты, промокоды и роли сотрудников.","Next.js, TypeScript, PostgreSQL, Prisma, хостинг Vercel; автотесты."],note:"Сайт запущен: nadisosman.vercel.app. Обложка — настоящий снимок главной страницы; показатели продаж не заявляются."},
+      buildcontrol:{grad:"radial-gradient(90% 80% at 90% 0%,#c9a46a,transparent 55%),linear-gradient(140deg,#3a4d5e,#1d2a36 60%,#0f171f)",category:"Construction Tech / SaaS",title:"BuildControl",url:"https://github.com/abubakirkuchkarov-bot/BuildControl",summary:"Облачная платформа для строительных и ремонтных компаний Узбекистана: у каждой компании своё защищённое рабочее пространство.",bullets:["Отдельное рабочее пространство для каждой компании, данные разделены на уровне базы.","Объекты, сметы и движение денег по каждому проекту в сумах.","Публичный сайт компании с CMS и Telegram-бот.","Next.js, TypeScript, PostgreSQL, Prisma; интерфейс на русском, узбекском и английском."],note:"Проект в разработке: готовы архитектура, основа, сайт с CMS и рабочее пространство компании. Обложка — иллюстрация интерфейса."},
+      planner:{grad:"radial-gradient(90% 80% at 0% 0%,#9fd6e0,transparent 55%),linear-gradient(140deg,#2d6f80,#16404c 60%,#0b2229)",category:"3D / продуктовая разработка",title:"3D Interior Planner",url:"https://github.com/abubakirkuchkarov-bot/3D-dom",summary:"Планировщик квартиры в браузере для подготовки ремонта: геометрия, мебель и отделка в 2D и 3D.",bullets:["Модель квартиры в сантиметрах: стены, площади и проверка целостности.","План 2D и 3D-сцена показывают одно и то же и меняются вместе.","Мебель переносится и поворачивается, но не выходит за стены; есть отмена действий.","React, TypeScript, Vite, Three.js; автотесты Vitest и Playwright."],note:"Готова техническая сцена: комната с моделями, синхронные план и 3D. Каталог, проёмы и отделка ещё в работе. Обложка — иллюстрация интерфейса."},
     };
 
     /* ---------- i18n (RU source → UZ dictionary) ---------- */
@@ -1411,7 +1460,7 @@ ai.ask("what sold best?");</span><h3>Цифровые продукты</h3><p>С
       document.getElementById('modalSummary').textContent=translate(p.summary);
       document.getElementById('modalBullets').replaceChildren(...p.bullets.map(v=>{const li=document.createElement('li');li.textContent=translate(v);return li}));
       document.getElementById('modalNote').textContent=translate(p.note);
-      const cover=document.getElementById('modalCover');cover.style.backgroundImage=p.cover?`url('assets/covers/${p.cover}')`:p.tone==='rulexx'?'radial-gradient(90% 80% at 85% 10%,#ffcf6b,transparent 55%),linear-gradient(140deg,#e2861f,#9b4307 60%,#4a1e03)':'radial-gradient(120% 90% at 0% 100%,#d9482a,transparent 55%),radial-gradient(90% 80% at 100% 0%,#f6c453,transparent 60%),linear-gradient(135deg,#f08a3c,#e0592d)';
+      const cover=document.getElementById('modalCover');cover.style.backgroundImage=p.cover?`url('assets/covers/${p.cover}')`:p.grad?p.grad:p.tone==='rulexx'?'radial-gradient(90% 80% at 85% 10%,#ffcf6b,transparent 55%),linear-gradient(140deg,#e2861f,#9b4307 60%,#4a1e03)':'radial-gradient(120% 90% at 0% 100%,#d9482a,transparent 55%),radial-gradient(90% 80% at 100% 0%,#f6c453,transparent 60%),linear-gradient(135deg,#f08a3c,#e0592d)';
       const link=document.getElementById('modalLink');link.hidden=!p.url;if(p.url)link.href=p.url;else link.removeAttribute('href');
     }
     function openProject(id){if(!projects[id])return;lastFocus=document.activeElement;currentProjectId=id;renderProject(id);modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('no-scroll');dialog.scrollTop=0;modalClose.focus();
